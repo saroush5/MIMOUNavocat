@@ -7,6 +7,7 @@ import Box from '@mui/material/Box';
 import MenuIcon from '@mui/icons-material/Menu';
 import BalanceIcon from '@mui/icons-material/Balance';
 import cabinet from '../data/cabinet';
+import ThemeToggle from './ThemeToggle';
 
 function Header({ onMenuClick }) {
   return (
@@ -21,6 +22,8 @@ function Header({ onMenuClick }) {
         >
           <MenuIcon />
         </IconButton>
+        {/* Sur ordinateur, remplace le bouton menu pour équilibrer le bouton de thème */}
+        <Box sx={{ width: 40, display: { xs: 'none', md: 'block' } }} />
 
         <Box
           component={RouterLink}
@@ -58,8 +61,10 @@ function Header({ onMenuClick }) {
           </Typography>
         </Box>
 
-        {/* Espace symétrique au bouton menu pour garder le titre centré sur mobile */}
-        <Box sx={{ width: 40, display: { md: 'none' } }} />
+        {/* À droite, symétrique au bouton menu pour garder le titre centré */}
+        <Box sx={{ width: 40, display: 'flex', justifyContent: 'flex-end' }}>
+          <ThemeToggle />
+        </Box>
       </Toolbar>
     </AppBar>
   );

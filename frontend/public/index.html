@@ -18,7 +18,7 @@
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#007bff" />
+    <meta name="theme-color" content="#121212" />
     <meta
       name="description"
       content="Maître Dalia MIMOUN, avocat généraliste à Bagnolet (93) : divorce, expulsion, droit de la famille, droit pénal, droit immobilier. Bagnolet, Montreuil, Les Lilas, Romainville, Le Pré-Saint-Gervais, Bobigny."
@@ -39,6 +39,16 @@
     />
     <meta property="og:image" content="%PUBLIC_URL%/logo512.png" />
     <title>Avocat à Bagnolet (93) – Maître Dalia MIMOUN | Divorce, pénal, expulsion</title>
+    <!-- Applique le thème clair/sombre mémorisé avant l'affichage (évite un flash) -->
+    <script>
+      (function () {
+        try {
+          var m = localStorage.getItem('mui-mode') || 'system';
+          if (m === 'system') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.classList.add(m);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <noscript>Vous devez activer JavaScript pour afficher ce site.</noscript>

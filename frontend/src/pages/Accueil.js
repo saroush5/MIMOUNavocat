@@ -20,9 +20,9 @@ function Accueil() {
         sx={{
           p: { xs: 3, md: 5 },
           borderRadius: 2,
-          color: 'primary.contrastText',
+          color: 'common.white',
           background: (theme) =>
-            `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.dark} 100%)`,
+            `linear-gradient(135deg, ${theme.vars.palette.brand.bordeaux} 0%, ${theme.vars.palette.brand.bordeauxFonce} 55%, ${theme.vars.palette.brand.noir} 100%)`,
         }}
       >
         <Grid container spacing={3} sx={{ alignItems: 'center' }}>
@@ -44,7 +44,7 @@ function Accueil() {
                 href={cabinet.liens.rendezVous}
                 target="_blank"
                 rel="noopener noreferrer"
-                sx={{ color: 'primary.main', bgcolor: 'common.white' }}
+                sx={{ color: 'brand.bordeaux', bgcolor: 'common.white' }}
               >
                 Planifier un rendez-vous
               </Button>

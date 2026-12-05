@@ -8,7 +8,13 @@ function Footer() {
   const annee = new Date().getFullYear();
 
   return (
-    <Box component="footer" sx={{ bgcolor: 'primary.main', color: 'primary.contrastText', py: 3 }}>
+    <Box component="footer" sx={{
+        bgcolor: 'brand.noir',
+        color: 'common.white',
+        borderTop: 4,
+        borderColor: 'brand.bordeaux',
+        py: 3,
+      }}>
       <Container maxWidth="lg" sx={{ textAlign: 'center' }}>
         <Typography variant="body2" sx={{ fontWeight: 700 }}>
           {cabinet.nom}
