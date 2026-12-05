@@ -4,11 +4,9 @@ import Tooltip from '@mui/material/Tooltip';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
 
-/** Bouton clair / sombre. Le choix est mémorisé par MUI (localStorage). */
 function ThemeToggle() {
   const { mode, systemMode, setMode } = useColorScheme();
 
-  // mode vaut undefined au tout premier rendu : on réserve la place sans rien afficher
   if (!mode) {
     return <IconButton color="inherit" disabled aria-hidden sx={{ visibility: 'hidden' }} />;
   }

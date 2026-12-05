@@ -13,7 +13,6 @@ function Layout() {
   const [menuOuvert, setMenuOuvert] = useState(false);
   const { pathname } = useLocation();
 
-  // Revenir en haut de page à chaque changement de page
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);

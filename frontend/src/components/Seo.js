@@ -12,7 +12,6 @@ function definirMeta(attribut, nom, contenu) {
   balise.setAttribute('content', contenu);
 }
 
-/** Met à jour le titre, la description et les mots-clés selon la page affichée. */
 function Seo() {
   const { pathname } = useLocation();
 
@@ -28,7 +27,6 @@ function Seo() {
   return (
     <script
       type="application/ld+json"
-      // eslint-disable-next-line react/no-danger
       dangerouslySetInnerHTML={{ __html: JSON.stringify(donneesStructurees()) }}
     />
   );

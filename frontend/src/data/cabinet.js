@@ -1,5 +1,3 @@
-// Source unique des informations du cabinet : toute modification se fait ici.
-
 const cabinet = {
   nom: 'Maître Dalia MIMOUN',
   titre: 'Avocat au Barreau de la Seine-Saint-Denis',
@@ -18,7 +16,6 @@ const cabinet = {
   toque: '29',
 
   horaires: 'Du lundi au vendredi, de 8h00 à 12h00 et de 14h00 à 18h00, sur rendez-vous uniquement',
-  // Mêmes horaires au format lu par Google (à garder en accord avec la phrase ci-dessus)
   plagesHoraires: [
     { ouverture: '08:00', fermeture: '12:00' },
     { ouverture: '14:00', fermeture: '18:00' },
@@ -39,7 +36,7 @@ const cabinet = {
     'Paris 20e',
   ],
 
-  dateSerment: new Date(2002, 6, 3), // 3 juillet 2002
+  dateSerment: new Date(2002, 6, 3),
 
   liens: {
     rendezVous: 'https://consultation.avocat.fr/avocat-bagnolet/dalia-mimoun-42248.html',
@@ -53,7 +50,6 @@ const cabinet = {
 
 export const adresseComplete = `${cabinet.adresse.rue}, ${cabinet.adresse.codePostal} ${cabinet.adresse.ville}`;
 
-/** Nombre d'années complètes écoulées depuis la prestation de serment. */
 export function anneesExperience(aujourdhui = new Date()) {
   const serment = cabinet.dateSerment;
   let annees = aujourdhui.getFullYear() - serment.getFullYear();

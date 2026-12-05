@@ -1,5 +1,3 @@
-// Référencement : titre, description et mots-clés de chaque page,
-// plus la fiche « cabinet d'avocat » lue par Google (données structurées schema.org).
 import cabinet, { anneesExperience } from './cabinet';
 import prestations from './prestations';
 
@@ -69,7 +67,6 @@ export function seoDeLaPage(chemin) {
   return { ...page, motsCles: [...page.motsCles, ...motsClesCommuns].join(', ') };
 }
 
-/** Fiche schema.org « LegalService » du cabinet, lue par Google pour la recherche locale. */
 export function donneesStructurees() {
   return {
     '@context': 'https://schema.org',

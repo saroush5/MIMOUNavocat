@@ -25,7 +25,6 @@ const VIDE = { name: '', email: '', phone: '', message: '' };
 const validateurs = {
   name: (v) => (v.trim() ? '' : 'Merci d’indiquer votre nom.'),
   email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Adresse email non valide.'),
-  // Accepte 0149881505, 01 49 88 15 05, 01.49.88.15.05, +33 1 49 88 15 05…
   phone: (v) =>
     /^(?:\+33|0033|0)[1-9](?:[\s.-]?\d{2}){4}$/.test(v.trim())
       ? ''
@@ -74,7 +73,6 @@ function Contact() {
       setValeurs(VIDE);
       afficherRetour('success', 'Votre message a été envoyé avec succès !');
     } catch (erreur) {
-      // EmailJS renvoie { status, text } : on garde le détail pour le diagnostic
       const detail = erreur?.text || erreur?.message || String(erreur);
       console.error('Échec de l’envoi EmailJS', erreur?.status, detail);
       afficherRetour(

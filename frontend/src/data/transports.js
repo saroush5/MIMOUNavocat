@@ -1,4 +1,3 @@
-// Lignes de bus desservant le cabinet (couleurs officielles des lignes).
 const transports = [
   { ligne: '115', couleur: '#00643c', texte: '#ffffff', arrets: ['Les Malassis', 'Stalingrad'] },
   { ligne: '318', couleur: '#0055c8', texte: '#ffffff', arrets: ['René Alazard - Sadi Carnot'] },

@@ -1,6 +1,5 @@
 import { createTheme, responsiveFontSizes } from '@mui/material/styles';
 
-// Couleurs de la marque, identiques dans les deux modes (bandeau, pied de page, encart d'accueil)
 const brand = {
   bordeaux: '#7b1e2b',
   bordeauxFonce: '#4a0f19',
@@ -8,7 +7,6 @@ const brand = {
 };
 
 let theme = createTheme({
-  // Variables CSS + classe sur <html> : le changement de mode est instantané et sans flash
   cssVariables: { colorSchemeSelector: 'class' },
   colorSchemes: {
     light: {
