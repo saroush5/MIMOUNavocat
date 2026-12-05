@@ -1,44 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // Sécurité : toute visite en http:// est renvoyée vers https:// (sauf en local)
+      (function () {
+        var hote = location.hostname;
+        var local = hote === 'localhost' || hote === '127.0.0.1' || hote === '[::1]';
+        if (location.protocol === 'http:' && !local) {
+          location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+        }
+      })();
+    </script>
+    <!-- Force le chargement des ressources (images, scripts, carte…) en https -->
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
     <link rel="icon" href="%PUBLIC_URL%/logo.png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#007bff" />
     <meta
       name="description"
-      content="Avocat Généraliste ~ Divorce ~ Expulsion ~ Droit de la famille ~ Droit pénal ~ Droit immobilier\nBagnolet Montreuil Les Lilas Romainville Le Pré
-      Saint Gervais Bobigny 93"
+      content="Maître Dalia MIMOUN, avocat généraliste à Bagnolet (93) : divorce, expulsion, droit de la famille, droit pénal, droit immobilier. Bagnolet, Montreuil, Les Lilas, Romainville, Le Pré-Saint-Gervais, Bobigny."
     />
-    
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>Dalia MIMOUN Avocat Bagnolet Montreuil Les Lilas Romainville Le Pré
-      Saint Gervais Bobigny 93</title>
+    <meta
+      name="keywords"
+      content="avocat Bagnolet, avocat 93, avocat Seine-Saint-Denis, avocat divorce Bagnolet, avocat divorce Montreuil, avocat droit de la famille, avocat pénal Bobigny, avocat garde à vue, avocat expulsion locataire, avocat Les Lilas, avocat Romainville, avocat Bobigny, avocat aide juridictionnelle, Dalia Mimoun"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.maitremimoun.com/" />
+    <meta property="og:url" content="https://www.maitremimoun.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Maître Dalia MIMOUN – Avocat à Bagnolet (93)" />
+    <meta
+      property="og:description"
+      content="Avocat généraliste : divorce, expulsion, droit de la famille, droit pénal, droit immobilier."
+    />
+    <meta property="og:image" content="%PUBLIC_URL%/logo512.png" />
+    <title>Avocat à Bagnolet (93) – Maître Dalia MIMOUN | Divorce, pénal, expulsion</title>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>Vous devez activer JavaScript pour afficher ce site.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

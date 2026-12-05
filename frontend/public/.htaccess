@@ -1,0 +1,27 @@
+# Configuration Apache (hébergement InfinityFree).
+# Copié automatiquement dans build/ : envoyer aussi ce fichier par FTP dans htdocs/.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Redirection permanente (301) de http:// vers https://
+  # (la 2e condition évite une boucle quand l'hébergeur est derrière un proxy)
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Adresse unique : maitremimoun.com -> www.maitremimoun.com
+  RewriteCond %{HTTP_HOST} ^maitremimoun\.com$ [NC]
+  RewriteRule ^ https://www.maitremimoun.com%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # HSTS (le navigateur impose https pendant la durée indiquée).
+  # À activer seulement quand le certificat SSL se renouvelle automatiquement :
+  # s'il expirait, les visiteurs seraient bloqués pendant toute cette durée.
+  # Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
